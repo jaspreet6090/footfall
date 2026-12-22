@@ -115,8 +115,7 @@ export default function PrivacyPage() {
           <Strong>Account details:</Strong> until you ask us to delete your account.
         </li>
         <li>
-          <Strong>Sign-in sessions:</Strong> until you sign out, or after 30 days (one day for the
-          demo account).
+          <Strong>Sign-in sessions:</Strong> until you sign out, or after 30 days.
         </li>
       </List>
 

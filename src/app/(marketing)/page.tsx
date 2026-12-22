@@ -8,7 +8,7 @@ import {
   Timer,
   type LucideIcon,
 } from "lucide-react";
-import { DemoButton } from "@/components/demo-button";
+import { DemoLink } from "@/components/demo-link";
 import { CodeBlock } from "@/components/snippet";
 import { ButtonLink } from "@/components/ui";
 import { APP_TAGLINE, DEMO_ENABLED, PUBLIC_URL, SIGNUPS_OPEN, SOURCE_URL } from "@/lib/config";
@@ -70,7 +70,7 @@ export default function LandingPage() {
             </ButtonLink>
           ) : null}
           {DEMO_ENABLED ? (
-            <DemoButton
+            <DemoLink
               label="Try the demo"
               variant={SIGNUPS_OPEN ? "secondary" : "primary"}
               className="h-11 px-5 text-base"

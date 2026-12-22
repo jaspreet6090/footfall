@@ -5,12 +5,12 @@
  *   npm run db:seed
  *
  * Demo login (local only): demo@footfall.test / footfall-demo-123
- * The "Try the demo" button also signs you in to it, with no password.
+ * The demo site is also public at /demo, with no sign-in.
  *
  * Against a real Postgres it refuses to run unless you pass --force, and then
  * the demo account gets a random password nobody knows and the localhost
- * playground site is skipped. You rarely need that: the "Try the demo" button
- * creates the demo account and refreshes its data by itself.
+ * playground site is skipped. You rarely need that: the /demo page creates the
+ * demo account and refreshes its data by itself.
  */
 import { loadEnvConfig } from "@next/env";
 import { connect, isPglite } from "../src/lib/db/client";
@@ -49,9 +49,9 @@ async function main() {
 
     console.log(`Seeded ${count.toLocaleString()} events for ${DEMO_SITE.domain}.`);
     if (local) {
-      console.log(`Sign in as ${DEMO_EMAIL} (password in scripts/seed.ts), or press "Try the demo".`);
+      console.log(`Open /demo, or sign in as ${DEMO_EMAIL} (password in scripts/seed.ts).`);
     } else {
-      console.log("The demo account has a random password: use the Try the demo button to look around.");
+      console.log("The demo account has a random password: open /demo to look around.");
     }
   } finally {
     await conn.close();

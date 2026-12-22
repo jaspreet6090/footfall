@@ -25,8 +25,8 @@ export const APP_DESCRIPTION =
 export const PUBLIC_URL = (process.env.APP_URL || "https://footfall.jaspreet.dev").replace(/\/$/, "");
 
 /**
- * Shows the "Try the demo" buttons, which sign visitors in to a shared,
- * read-only demo account. On by default locally; set DEMO_ENABLED=true in production.
+ * Turns on the public /demo dashboard and the "Try the demo" buttons that open
+ * it. On by default locally; set DEMO_ENABLED=true in production.
  */
 export const DEMO_ENABLED = process.env.DEMO_ENABLED
   ? process.env.DEMO_ENABLED === "true"

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DemoButton } from "@/components/demo-button";
+import { DemoLink } from "@/components/demo-link";
 import { DEMO_ENABLED, SIGNUPS_OPEN } from "@/lib/config";
 import { AuthForm } from "../auth-form";
 
@@ -14,7 +14,7 @@ export default function LoginPage() {
       {DEMO_ENABLED ? (
         <div className="mt-6 border-t border-line pt-6 text-center">
           <p className="mb-3 text-sm text-ink-2">Just looking around?</p>
-          <DemoButton label="Explore the demo account" variant="secondary" className="w-full" />
+          <DemoLink label="Explore the live demo" variant="secondary" className="w-full" />
         </div>
       ) : null}
     </>

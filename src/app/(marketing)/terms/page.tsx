@@ -72,9 +72,9 @@ export default function TermsPage() {
         you turn it off. Deleting a site deletes its statistics permanently.
       </P>
 
-      <H2 id="demo">5. The demo account</H2>
+      <H2 id="demo">5. The demo</H2>
       <P>
-        The demo account is shared and read-only. Its statistics are made up and are replaced
+        The demo dashboard is public and read-only. Its statistics are made up and are replaced
         regularly.
       </P>
 

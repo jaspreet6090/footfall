@@ -1,17 +1,14 @@
 "use server";
 
 import { randomUUID } from "node:crypto";
-import { eq, lt } from "drizzle-orm";
-import { headers } from "next/headers";
+import { eq } from "drizzle-orm";
 import { redirect } from "next/navigation";
-import { after } from "next/server";
 import { z } from "zod";
-import { db, sessions, users } from "@/lib/db";
+import { db, users } from "@/lib/db";
 import { hashPassword, verifyPassword } from "@/lib/auth/password";
 import { createSession, destroySession } from "@/lib/auth/session";
-import { DEMO_ENABLED, SIGNUPS_OPEN } from "@/lib/config";
-import { DEMO_EMAIL, DEMO_SITE, demoDataAge, ensureDemoAccount, refreshDemoData } from "@/lib/demo";
-import { clientIp } from "@/lib/ingest/parse";
+import { SIGNUPS_OPEN } from "@/lib/config";
+import { DEMO_EMAIL } from "@/lib/demo";
 import { createRateLimiter } from "@/lib/rate-limit";
 
 export type AuthState = { error?: string; email?: string } | undefined;
@@ -100,33 +97,6 @@ export async function login(_prev: AuthState, formData: FormData): Promise<AuthS
   failedLogins.reset(key);
   await createSession(user.id);
   redirect("/sites");
-}
-
-const HOUR = 60 * 60 * 1000;
-// Each demo sign-in adds a session row, so keep it to a sensible rate per address.
-const demoStarts = createRateLimiter({ limit: 30, windowMs: HOUR });
-
-/**
- * Signs the visitor in to the shared, read-only demo account. Demo data older
- * than a day is replaced before the dashboard opens (a few seconds); data a few
- * hours old is shown as is and refreshed after the response.
- */
-export async function startDemo() {
-  if (!DEMO_ENABLED) redirect("/login");
-  if (demoStarts.hit(clientIp(await headers()))) redirect("/login");
-
-  const userId = await ensureDemoAccount(db);
-  const age = await demoDataAge(db);
-  if (age > 24 * HOUR) {
-    await refreshDemoData(db, 24 * HOUR);
-  } else if (age > 3 * HOUR) {
-    after(() => refreshDemoData(db, 3 * HOUR).catch((err) => console.error("Demo refresh failed", err)));
-  }
-
-  await db.delete(sessions).where(lt(sessions.expiresAt, new Date())); // tidy up old sessions
-  await destroySession();
-  await createSession(userId, 1);
-  redirect(`/sites/${DEMO_SITE.id}`);
 }
 
 export async function logout() {

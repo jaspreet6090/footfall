@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Script from "next/script";
-import { DemoButton } from "@/components/demo-button";
+import { DemoLink } from "@/components/demo-link";
 import { SiteFooter } from "@/components/site-footer";
 import { ButtonLink, Logo } from "@/components/ui";
 import { DEMO_ENABLED, SIGNUPS_OPEN } from "@/lib/config";
@@ -20,7 +20,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
               Docs
             </Link>
             {DEMO_ENABLED ? (
-              <DemoButton label="Demo" variant="ghost" className="hidden h-8 px-3 font-normal sm:inline-flex" />
+              <DemoLink label="Demo" variant="ghost" className="hidden h-8 px-3 font-normal sm:inline-flex" />
             ) : null}
             <Link href="/login" className="rounded-lg px-3 py-2 text-ink-2 hover:text-ink">
               Sign in

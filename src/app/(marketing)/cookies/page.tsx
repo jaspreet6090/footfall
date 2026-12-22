@@ -16,8 +16,8 @@ const COOKIES = [
     name: "ff_session",
     purpose:
       "Keeps you signed in. It holds a random token; our database stores only a hash of it.",
-    when: "When you sign in, create an account or open the demo",
-    expires: "When you sign out, or after 30 days (1 day for the demo)",
+    when: "When you sign in or create an account",
+    expires: "When you sign out, or after 30 days",
   },
 ];
 
@@ -47,8 +47,8 @@ export default function CookiesPage() {
 
       <H2 id="this-site">On {HOST}</H2>
       <P>
-        Nothing is set while you browse these pages. When you sign in, we set one strictly
-        necessary, first-party cookie:
+        Nothing is set while you browse these pages or the demo. When you sign in, we set one
+        strictly necessary, first-party cookie:
       </P>
       <div className="mt-4 overflow-x-auto rounded-lg border border-line">
         <table className="w-full text-sm">

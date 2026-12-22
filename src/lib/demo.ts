@@ -180,8 +180,8 @@ type Reader = Pick<Database, "select">;
 
 /**
  * Creates the demo account and its site if they're missing, and returns the
- * account id. Without a password the account gets a random one nobody knows,
- * so the only way in is the "Try the demo" button.
+ * account id. Without a password the account gets a random one nobody knows:
+ * visitors see the site on the public /demo page and never sign in.
  */
 export async function ensureDemoAccount(db: Database, password?: string): Promise<string> {
   const find = async () =>
