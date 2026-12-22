@@ -10,11 +10,14 @@ import { DEMO_ENABLED, SIGNUPS_OPEN } from "@/lib/config";
 import { getDemoSite } from "@/lib/demo-site";
 import { appOrigin } from "@/lib/sites";
 import { parseParams } from "@/lib/stats/params";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Live demo",
-  description: "Explore a Footfall dashboard full of sample traffic. No sign-up needed.",
-};
+  description:
+    "Explore a live Footfall analytics dashboard full of sample traffic: sources, pages, countries, devices and goals. No sign-up and no cookies.",
+  path: "/demo",
+});
 
 /** The demo dashboard: public, read-only, and needs no account or cookie. */
 export default function DemoPage({ searchParams }: PageProps<"/demo">) {

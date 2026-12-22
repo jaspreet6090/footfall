@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import {
   BarChart3,
   Cookie,
@@ -11,7 +12,86 @@ import {
 import { DemoLink } from "@/components/demo-link";
 import { CodeBlock } from "@/components/snippet";
 import { ButtonLink } from "@/components/ui";
-import { APP_TAGLINE, DEMO_ENABLED, PUBLIC_URL, SIGNUPS_OPEN, SOURCE_URL } from "@/lib/config";
+import {
+  APP_DESCRIPTION,
+  APP_NAME,
+  APP_TAGLINE,
+  AUTHOR,
+  DEMO_ENABLED,
+  PUBLIC_URL,
+  SIGNUPS_OPEN,
+  SOURCE_URL,
+} from "@/lib/config";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+/** schema.org data so search engines know what Footfall is and who made it. */
+function structuredData() {
+  const person = {
+    "@type": "Person",
+    // Same id as the portfolio's own structured data, so both sites describe one person.
+    "@id": `${AUTHOR.url}/#person`,
+    name: AUTHOR.name,
+    url: AUTHOR.url,
+    jobTitle: AUTHOR.role,
+    sameAs: [AUTHOR.github, AUTHOR.linkedin],
+  };
+  const license = "https://www.gnu.org/licenses/agpl-3.0.html";
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${PUBLIC_URL}/#website`,
+        url: PUBLIC_URL,
+        name: APP_NAME,
+        description: APP_DESCRIPTION,
+        inLanguage: "en",
+        publisher: { "@id": person["@id"] },
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${PUBLIC_URL}/#app`,
+        name: APP_NAME,
+        url: PUBLIC_URL,
+        description: APP_DESCRIPTION,
+        image: `${PUBLIC_URL}/opengraph-image.jpg`,
+        applicationCategory: "BusinessApplication",
+        applicationSubCategory: "Web analytics",
+        operatingSystem: "Web",
+        isAccessibleForFree: true,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        featureList: [
+          "No cookies and no personal data",
+          "1.3 KB tracking script",
+          "Single-page app support",
+          "Custom events and goals",
+          "Outbound link tracking",
+          "Live visitor count",
+          "Public dashboards",
+        ],
+        license,
+        author: person,
+        ...(SOURCE_URL ? { sameAs: [SOURCE_URL] } : {}),
+      },
+      ...(SOURCE_URL
+        ? [
+            {
+              "@type": "SoftwareSourceCode",
+              "@id": `${PUBLIC_URL}/#source`,
+              name: `${APP_NAME} source code`,
+              codeRepository: SOURCE_URL,
+              programmingLanguage: ["TypeScript", "JavaScript"],
+              runtimePlatform: "Node.js",
+              license,
+              author: { "@id": person["@id"] },
+              targetProduct: { "@id": `${PUBLIC_URL}/#app` },
+            },
+          ]
+        : []),
+    ],
+  };
+}
 
 const FEATURES: { icon: LucideIcon; title: string; body: string }[] = [
   {
@@ -54,6 +134,10 @@ const FEATURES: { icon: LucideIcon; title: string; body: string }[] = [
 export default function LandingPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData()).replace(/</g, "\\u003c") }}
+      />
       <section className="mx-auto max-w-6xl px-4 pt-20 pb-16 sm:pt-28">
         <p className="mb-4 text-sm font-medium text-accent">Privacy-friendly website analytics</p>
         <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">

@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import { Briefcase, FolderGit2, Globe, Mail } from "lucide-react";
 import { A, H2, List, P, ProsePage, Strong } from "@/components/prose";
 import { AUTHOR, COPYRIGHT, LICENSE_NAME, SOURCE_URL } from "@/lib/config";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
-  description: `Footfall is privacy-friendly website analytics, designed and developed by ${AUTHOR.name}.`,
-};
+  description:
+    "Footfall is free, open-source, privacy-friendly website analytics, designed and developed by Jaspreet Singh, a Full Stack Engineer.",
+  path: "/about",
+});
 
 const LINKS = [
   { href: AUTHOR.url, label: "Portfolio", value: new URL(AUTHOR.url).host, icon: Globe },

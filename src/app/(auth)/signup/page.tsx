@@ -2,8 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SIGNUPS_OPEN, SOURCE_URL } from "@/lib/config";
 import { AuthForm } from "../auth-form";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Create account" };
+export const metadata: Metadata = pageMetadata({
+  title: "Create a free account",
+  description:
+    "Create a free Footfall account and add privacy-friendly, cookie-free analytics to your website in under a minute.",
+  path: "/signup",
+});
 
 export default function SignupPage() {
   if (!SIGNUPS_OPEN) {

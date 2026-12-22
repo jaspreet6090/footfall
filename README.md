@@ -150,6 +150,7 @@ Put the app behind a reverse proxy that sets `X-Forwarded-For`. Otherwise every 
 | `DATABASE_POOL_MAX` | `5` | Database connections per server instance. |
 | `APP_URL` | worked out from the request | Public address of the app, used in install snippets, share links and link previews. Docs and the landing page fall back to `https://footfall.jaspreet.dev`. |
 | `DISABLE_SIGNUP` | off | `true` stops new accounts being created and hides the sign-up buttons. |
+| `GOOGLE_SITE_VERIFICATION` | unset | Google Search Console's HTML-tag code (the `content` value), added as a meta tag. |
 | `DEMO_ENABLED` | on locally, off in production | `true` turns on `/demo` and its **Try the demo** buttons (see "The demo"). |
 | `SOURCE_URL` | unset | Link to the source code, shown on the landing page and in the footer. |
 | `NEXT_PUBLIC_SELF_TRACK_DOMAIN` | off | Track Footfall's own landing page with Footfall. Add the domain as a site first. |

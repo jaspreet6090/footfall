@@ -1,0 +1,1 @@
+Footfall: website analytics without the creepy part. A dashboard showing visitors, visits, pageviews and a traffic chart.

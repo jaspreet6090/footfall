@@ -3,11 +3,14 @@ import Link from "next/link";
 import { A, Code, H2, P, ProsePage } from "@/components/prose";
 import { CodeBlock } from "@/components/snippet";
 import { AUTHOR, LEGAL_UPDATED, PUBLIC_URL } from "@/lib/config";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Cookie policy",
-  description: "Footfall's tracking script sets no cookies. This site sets one, only when you sign in.",
-};
+  description:
+    "Footfall's tracking script sets no cookies, so your site needs no cookie banner for it. Footfall's own site sets one cookie, only when you sign in.",
+  path: "/cookies",
+});
 
 const HOST = new URL(PUBLIC_URL).host;
 

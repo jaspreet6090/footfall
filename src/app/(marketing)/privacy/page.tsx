@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { A, Code, H2, List, P, ProsePage, Strong } from "@/components/prose";
 import { AUTHOR, LEGAL_UPDATED, PUBLIC_URL, SOURCE_URL } from "@/lib/config";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy policy",
-  description: "What data Footfall handles, for site owners and for the visitors to their sites.",
-};
+  description:
+    "What data Footfall handles for site owners and for the visitors to their sites: no cookies, no IP addresses stored, and nothing sold or shared.",
+  path: "/privacy",
+});
 
 const HOST = new URL(PUBLIC_URL).host;
 

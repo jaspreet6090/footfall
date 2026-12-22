@@ -3,7 +3,7 @@ import { DemoLink } from "@/components/demo-link";
 import { DEMO_ENABLED, SIGNUPS_OPEN } from "@/lib/config";
 import { AuthForm } from "../auth-form";
 
-export const metadata: Metadata = { title: "Sign in" };
+export const metadata: Metadata = { title: "Sign in", robots: { index: false, follow: true } };
 
 export default function LoginPage() {
   return (

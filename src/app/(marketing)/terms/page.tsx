@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { A, H2, List, P, ProsePage } from "@/components/prose";
 import { AUTHOR, LEGAL_UPDATED, LICENSE_NAME, PUBLIC_URL } from "@/lib/config";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms of service",
-  description: "The terms for using the hosted Footfall service.",
-};
+  description:
+    "The terms for using the hosted Footfall analytics service at footfall.jaspreet.dev.",
+  path: "/terms",
+});
 
 const HOST = new URL(PUBLIC_URL).host;
 

@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
 import { CodeBlock } from "@/components/snippet";
 import { PUBLIC_URL } from "@/lib/config";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Docs" };
+export const metadata: Metadata = pageMetadata({
+  title: "Documentation",
+  description:
+    "Add Footfall to any website with one script tag. Track single-page apps, custom events and outbound links, exclude your own visits, and get past ad blockers.",
+  path: "/docs",
+});
 
 const HOST = PUBLIC_URL;
 

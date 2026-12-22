@@ -14,8 +14,25 @@ export const LICENSE_NAME = "AGPL-3.0";
 /** Date shown on the privacy, cookie and terms pages. Change it when you change them. */
 export const LEGAL_UPDATED = "22 December 2026";
 
+/** The title and description search engines show for the home page. */
+export const SEO_TITLE = "Footfall: Privacy-friendly website analytics without cookies";
 export const APP_DESCRIPTION =
-  "Privacy-friendly website analytics. A 1.3 KB script, no cookies, no personal data, and the numbers you actually need.";
+  "Free, open-source website analytics with no cookies and no personal data. A 1.3 KB script and a privacy-friendly Google Analytics alternative.";
+export const SEO_KEYWORDS = [
+  "privacy-friendly analytics",
+  "cookie-free analytics",
+  "cookieless analytics",
+  "website analytics",
+  "web analytics",
+  "GDPR-friendly analytics",
+  "Google Analytics alternative",
+  "open-source analytics",
+  "self-hosted analytics",
+  "lightweight analytics script",
+  "Next.js analytics",
+  "Footfall",
+  "Jaspreet Singh",
+];
 
 // Deployment settings. Read on the server only (no client component imports
 // this file), and baked into static pages at build time: redeploy after
@@ -37,3 +54,5 @@ export const SIGNUPS_OPEN = process.env.DISABLE_SIGNUP !== "true";
 
 /** Optional link to the source code, shown in the footer. */
 export const SOURCE_URL = process.env.SOURCE_URL ?? "";
+/** Google Search Console's HTML-tag verification code (only the content="..." value). */
+export const GOOGLE_SITE_VERIFICATION = process.env.GOOGLE_SITE_VERIFICATION ?? "";
