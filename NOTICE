@@ -1,0 +1,23 @@
+Footfall: privacy-friendly website analytics
+Copyright (C) 2026 Jaspreet Singh <jaspreetsingh6090@gmail.com>
+https://jaspreet.dev
+
+Footfall was designed and written by Jaspreet Singh, who is its original
+author and holds the copyright.
+
+The application is free software: you can redistribute it and/or modify it
+under the terms of the GNU Affero General Public License, version 3, as
+published by the Free Software Foundation (see LICENSE). It is distributed
+in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even
+the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+The tracking script in tracker/ is also available under the MIT License
+(see tracker/LICENSE), so websites can embed it without any obligations
+beyond keeping its copyright notice.
+
+If you run a modified version of Footfall as a service, the AGPL requires
+you to offer your users its source code. Keep this notice and the copyright
+lines intact in copies and derived works.
+
+For a commercial license without the AGPL's conditions, contact
+jaspreetsingh6090@gmail.com.

@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/*
+ * Colour roles. Chart colours come from the validated default data-viz palette
+ * (series blue on #ffffff / #191919 surfaces); dark mode is its own set of
+ * steps, not an automatic flip.
+ */
+:root {
+  color-scheme: light;
+  --page: #f9f9f9;
+  --surface: #ffffff;
+  --ink: #191919;
+  --ink-2: #666666;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --line: rgba(11, 11, 11, 0.1);
+  --accent: #257de0; /* data series + links */
+  --accent-wash: rgba(37, 125, 224, 0.13); /* bar-list fills */
+  --accent-wash-strong: rgba(37, 125, 224, 0.22);
+  --good: #006c10;
+  --bad: #dc3c3d;
+  --btn: #191919;
+  --btn-ink: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b;
+    --surface: #191919;
+    --ink: #efefef;
+    --ink-2: #9c9c9c;
+    --grid: #303030;
+    --axis: #474747;
+    --line: rgba(255, 255, 255, 0.1);
+    --accent: #338ced;
+    --accent-wash: rgba(51, 140, 237, 0.2);
+    --accent-wash-strong: rgba(51, 140, 237, 0.32);
+    --good: #53c556;
+    --bad: #eb6263;
+    --btn: #efefef;
+    --btn-ink: #191919;
+  }
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-grid: var(--grid);
+  --color-axis: var(--axis);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-wash: var(--accent-wash);
+  --color-accent-wash-strong: var(--accent-wash-strong);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --color-btn: var(--btn);
+  --color-btn-ink: var(--btn-ink);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+}
+
+::selection {
+  background: var(--accent-wash-strong);
+}

@@ -1,0 +1,47 @@
+{
+  "name": "footfall",
+  "version": "0.1.0",
+  "author": "Jaspreet Singh <jaspreetsingh6090@gmail.com> (https://jaspreet.dev)",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "scripts": {
+    "dev": "npm run tracker:build && npm run db:migrate && next dev",
+    "build": "npm run tracker:build && next build",
+    "vercel-build": "npm run db:migrate && npm run build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "tracker:build": "node scripts/build-tracker.mjs",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "db:seed": "tsx scripts/seed.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "bowser": "^2.15.1",
+    "clsx": "^2.1.1",
+    "drizzle-orm": "^0.45.4",
+    "isbot": "^5.2.6",
+    "lucide-react": "^1.94.0",
+    "next": "16.5.3",
+    "postgres": "^4.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "recharts": "^3.11.3",
+    "server-only": "^0.0.1",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "esbuild": "^0.28.2",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5"
+  },
+  "description": "Privacy-friendly website analytics: a 1 KB script, no cookies, your own database."
+}
