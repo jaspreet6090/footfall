@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { sourceGoal } from "@/components/self-tracking";
 import { Logo } from "@/components/ui";
-import { AUTHOR, COPYRIGHT, LICENSE_NAME, SOURCE_URL } from "@/lib/config";
+import { AUTHOR, CONTACT_ENABLED, COPYRIGHT, LICENSE_NAME, SOURCE_URL } from "@/lib/config";
 
 const LEGAL = [
   { href: "/privacy", label: "Privacy" },
@@ -26,6 +27,7 @@ export function SiteFooter() {
   const product = [
     { href: "/docs", label: "Docs" },
     { href: "/about", label: "About" },
+    ...(CONTACT_ENABLED ? [{ href: "/contact", label: "Contact" }] : []),
     ...(SOURCE_URL ? [{ href: SOURCE_URL, label: "Source code" }] : []),
   ];
   return (
@@ -70,7 +72,7 @@ function FooterGroup({ title, links }: { title: string; links: { href: string; l
                 {l.label}
               </Link>
             ) : (
-              <a href={l.href} className={link}>
+              <a href={l.href} className={link} {...sourceGoal(l.href)}>
                 {l.label}
               </a>
             )}
@@ -94,7 +96,11 @@ export function CompactFooter({ poweredBy = false }: { poweredBy?: boolean }) {
           ) : (
             <span>{COPYRIGHT}</span>
           )}
-          {[...LEGAL, { href: "/about", label: "About" }].map((l) => (
+          {[
+            ...LEGAL,
+            { href: "/about", label: "About" },
+            ...(CONTACT_ENABLED ? [{ href: "/contact", label: "Contact" }] : []),
+          ].map((l) => (
             <Link key={l.href} href={l.href} className={link}>
               {l.label}
             </Link>

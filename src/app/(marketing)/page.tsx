@@ -10,6 +10,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { DemoLink } from "@/components/demo-link";
+import { sourceGoal } from "@/components/self-tracking";
 import { CodeBlock } from "@/components/snippet";
 import { ButtonLink } from "@/components/ui";
 import {
@@ -161,7 +162,12 @@ export default function LandingPage() {
             />
           ) : null}
           {SOURCE_URL ? (
-            <ButtonLink href={SOURCE_URL} variant="secondary" className="h-11 px-5 text-base">
+            <ButtonLink
+              href={SOURCE_URL}
+              variant="secondary"
+              className="h-11 px-5 text-base"
+              {...sourceGoal(SOURCE_URL)}
+            >
               View the source
             </ButtonLink>
           ) : null}

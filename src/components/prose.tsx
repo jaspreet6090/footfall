@@ -1,4 +1,5 @@
 // Text building blocks for long-form pages (privacy, terms, about).
+import { sourceGoal } from "@/components/self-tracking";
 import { cn } from "@/lib/utils";
 
 export function ProsePage({
@@ -49,7 +50,11 @@ export function Code({ children }: { children: React.ReactNode }) {
 
 export function A({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <a href={href} className="font-medium text-accent underline-offset-4 hover:underline">
+    <a
+      href={href}
+      className="font-medium text-accent underline-offset-4 hover:underline"
+      {...sourceGoal(href)}
+    >
       {children}
     </a>
   );

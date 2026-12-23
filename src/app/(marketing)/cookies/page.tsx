@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { A, Code, H2, P, ProsePage } from "@/components/prose";
 import { CodeBlock } from "@/components/snippet";
-import { AUTHOR, LEGAL_UPDATED, PUBLIC_URL } from "@/lib/config";
+import { AUTHOR, EMAIL_ENABLED, LEGAL_UPDATED, PUBLIC_URL } from "@/lib/config";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Cookie policy",
   description:
-    "Footfall's tracking script sets no cookies, so your site needs no cookie banner for it. Footfall's own site sets one cookie, only when you sign in.",
+    `Footfall's tracking script sets no cookies, so your site needs no cookie banner for it. Footfall's own site sets ${
+      EMAIL_ENABLED ? "two cookies, only when you sign in or create an account" : "one cookie, only when you sign in"
+    }.`,
   path: "/cookies",
 });
 
@@ -22,7 +24,20 @@ const COOKIES = [
     when: "When you sign in or create an account",
     expires: "When you sign out, or after 30 days",
   },
+  // Only where sign-up confirms the address with an emailed code.
+  ...(EMAIL_ENABLED
+    ? [
+        {
+          name: "ff_signup",
+          purpose:
+            "Remembers which browser is creating an account while you fetch the code we emailed you. It holds a random token; our database stores only a hash of it.",
+          when: "When you send the sign-up form",
+          expires: "When you enter the code or start again, or after 24 hours",
+        },
+      ]
+    : []),
 ];
+const SEVERAL = COOKIES.length > 1;
 
 export default function CookiesPage() {
   return (
@@ -31,8 +46,10 @@ export default function CookiesPage() {
       updated={LEGAL_UPDATED}
       intro={
         <>
-          The short version: the Footfall tracking script sets no cookies at all, and {HOST} sets
-          a single cookie, only when you sign in.
+          The short version: the Footfall tracking script sets no cookies at all, and {HOST} sets{" "}
+          {SEVERAL
+            ? "two cookies, only when you sign in or create an account."
+            : "a single cookie, only when you sign in."}
         </>
       }
     >
@@ -50,8 +67,10 @@ export default function CookiesPage() {
 
       <H2 id="this-site">On {HOST}</H2>
       <P>
-        Nothing is set while you browse these pages or the demo. When you sign in, we set one
-        strictly necessary, first-party cookie:
+        Nothing is set while you browse these pages or the demo.{" "}
+        {SEVERAL
+          ? "When you sign in or create an account, we set these strictly necessary, first-party cookies:"
+          : "When you sign in, we set one strictly necessary, first-party cookie:"}
       </P>
       <div className="mt-4 overflow-x-auto rounded-lg border border-line">
         <table className="w-full text-sm">
@@ -76,17 +95,26 @@ export default function CookiesPage() {
         </table>
       </div>
       <P>
-        It can&apos;t be read by scripts on the page (<Code>HttpOnly</Code>), is only sent over
-        HTTPS (<Code>Secure</Code>) and is never shared with anyone. There are no advertising,
-        social media or third-party cookies. Because this cookie is needed for signing in to work,
-        we don&apos;t ask for consent first, and there is no cookie banner.
+        {SEVERAL ? "They can't" : "It can't"} be read by scripts on the page (<Code>HttpOnly</Code>),{" "}
+        {SEVERAL ? "are" : "is"} only sent over HTTPS (<Code>Secure</Code>) and {SEVERAL ? "are" : "is"} never
+        shared with anyone. There are no advertising, social media or third-party cookies. Because{" "}
+        {SEVERAL
+          ? "these cookies are needed for signing in and creating an account to work"
+          : "this cookie is needed for signing in to work"}
+        , we don&apos;t ask for consent first, and there is no cookie banner.
       </P>
 
       <H2 id="control">Blocking cookies</H2>
       <P>
         You can block or delete cookies in your browser&apos;s settings. Footfall&apos;s
         statistics keep working either way, but if you block <Code>ff_session</Code> you
-        won&apos;t be able to stay signed in.
+        won&apos;t be able to stay signed in
+        {SEVERAL ? (
+          <>
+            , and without <Code>ff_signup</Code> you can&apos;t finish creating an account
+          </>
+        ) : null}
+        .
       </P>
 
       <H2 id="site-owners">For website owners</H2>

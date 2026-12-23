@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SIGNUPS_OPEN, SOURCE_URL } from "@/lib/config";
+import { sourceGoal } from "@/components/self-tracking";
+import { EMAIL_ENABLED, SIGNUPS_OPEN, SOURCE_URL } from "@/lib/config";
 import { AuthForm } from "../auth-form";
 import { pageMetadata } from "@/lib/seo";
 
@@ -21,7 +22,11 @@ export default function SignupPage() {
           {SOURCE_URL ? (
             <>
               It&apos;s open source, so you can{" "}
-              <a href={SOURCE_URL} className="font-medium text-accent hover:underline">
+              <a
+                href={SOURCE_URL}
+                className="font-medium text-accent hover:underline"
+                {...sourceGoal(SOURCE_URL)}
+              >
                 host your own
               </a>
               .
@@ -41,7 +46,7 @@ export default function SignupPage() {
     <>
       <h1 className="mb-1 text-xl font-semibold">Create your account</h1>
       <p className="mb-6 text-sm text-ink-2">Add your first site in under a minute.</p>
-      <AuthForm mode="signup" />
+      <AuthForm mode="signup" offerUpdates={EMAIL_ENABLED} />
       <p className="mt-4 text-center text-xs text-ink-2">
         By creating an account you agree to the{" "}
         <Link href="/terms" className="underline underline-offset-2 hover:text-ink">

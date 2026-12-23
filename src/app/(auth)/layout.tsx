@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SelfTracking } from "@/components/self-tracking";
 import { CompactFooter } from "@/components/site-footer";
 import { Card, Logo } from "@/components/ui";
 
@@ -14,6 +15,7 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
         </div>
       </main>
       <CompactFooter />
+      <SelfTracking />
     </>
   );
 }

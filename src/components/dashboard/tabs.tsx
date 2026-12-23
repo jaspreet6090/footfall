@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 import { cn } from "@/lib/utils";
 
-/** A card with switchable views; every view is rendered on the server. */
+/** A card with switchable views. Every view is rendered, so switching needs no data. */
 export function TabbedCard({
   tabs,
   className,

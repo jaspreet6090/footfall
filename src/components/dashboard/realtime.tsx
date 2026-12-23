@@ -1,31 +1,12 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useDashboard } from "./shell";
 
-/** "N current visitors", refreshed every 30 seconds while the tab is visible. */
-export function CurrentVisitors({ siteId, initial }: { siteId: string; initial: number }) {
-  const [count, setCount] = useState(initial);
-
-  useEffect(() => {
-    let cancelled = false;
-    async function load() {
-      if (document.visibilityState !== "visible") return;
-      try {
-        const res = await fetch(`/api/sites/${siteId}/realtime`, { cache: "no-store" });
-        if (res.ok && !cancelled) setCount((await res.json()).visitors);
-      } catch {
-        // offline: keep the last number
-      }
-    }
-    const timer = setInterval(load, 30_000);
-    document.addEventListener("visibilitychange", load);
-    return () => {
-      cancelled = true;
-      clearInterval(timer);
-      document.removeEventListener("visibilitychange", load);
-    };
-  }, [siteId]);
+/** "N current visitors", kept up to date by the dashboard shell. */
+export function CurrentVisitors() {
+  const { liveVisitors: count } = useDashboard();
 
   return (
     <span className="inline-flex items-center gap-2 text-sm text-ink-2" aria-live="polite">

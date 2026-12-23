@@ -12,7 +12,7 @@ export const AUTHOR = {
 export const COPYRIGHT = "© 2026 Jaspreet Singh";
 export const LICENSE_NAME = "AGPL-3.0";
 /** Date shown on the privacy, cookie and terms pages. Change it when you change them. */
-export const LEGAL_UPDATED = "22 December 2026";
+export const LEGAL_UPDATED = "23 December 2026";
 
 /** The title and description search engines show for the home page. */
 export const SEO_TITLE = "Footfall: Privacy-friendly website analytics without cookies";
@@ -67,3 +67,29 @@ export const GOOGLE_SITE_VERIFICATION = Array.from(
     process.env.GOOGLE_SITE_VERIFICATION ?? "",
   ]),
 ).filter(Boolean);
+
+/**
+ * Email, sent through Resend. Everything that sends email is off until both
+ * RESEND_API_KEY and EMAIL_FROM are set. EMAIL_FROM is the sender, on a domain
+ * verified in Resend: "Footfall <hello@example.com>".
+ *
+ * With email on, sign-up also confirms the address: the account is only
+ * created once the 6-digit code we email is typed in (src/lib/auth/signup.ts).
+ */
+export const EMAIL_FROM = process.env.EMAIL_FROM ?? "";
+export const EMAIL_ENABLED = Boolean(process.env.RESEND_API_KEY && EMAIL_FROM);
+
+/**
+ * Accounts that can open /admin (users, contact messages, product updates):
+ * ADMIN_EMAILS, comma-separated. Without email set up, sign-up can't confirm
+ * addresses, so list only addresses that already have an account.
+ */
+export const ADMIN_EMAILS = (process.env.ADMIN_EMAILS ?? "")
+  .split(",")
+  .map((email) => email.trim().toLowerCase())
+  .filter(Boolean);
+
+/** The contact form is on once there is an admin to read its messages. */
+export const CONTACT_ENABLED = ADMIN_EMAILS.length > 0;
+/** Where contact messages are emailed, and where replies to our emails go. */
+export const CONTACT_EMAIL = (process.env.CONTACT_EMAIL ?? "").trim() || ADMIN_EMAILS[0] || "";

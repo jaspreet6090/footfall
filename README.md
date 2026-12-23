@@ -86,7 +86,7 @@ The in-app docs at `/docs` cover single-page apps, outbound link tracking, exclu
   - works out the traffic source from the referrer and UTM tags;
   - parses the user agent into browser, OS and device.
 - **Sessions**: an event joins the visitor's current session if it arrives within 30 minutes of their last one. Each event keeps its session's entry source and UTM tags, so filtering by source filters whole visits.
-- **Dashboard** ([`src/lib/stats`](src/lib/stats)): every number is plain SQL over the `events` table, run in the site's time zone. Pages stream in behind skeletons and refresh in place when you change the period or a filter.
+- **Dashboard** ([`src/lib/stats`](src/lib/stats)): every number is plain SQL over the `events` table, run in the site's time zone. The first view is rendered on the server; after that the browser keeps each view it has loaded in a TanStack Query cache, so switching metric or going back to a period or filter already seen makes no request. The numbers refresh by themselves once a minute, but only while the tab is in front and someone is on the site, and the tab's title and icon show the live visitor count.
 
 ## Privacy
 
@@ -148,14 +148,32 @@ Put the app behind a reverse proxy that sets `X-Forwarded-For`. Otherwise every 
 | --- | --- | --- |
 | `DATABASE_URL` | embedded database in `.data/` | Postgres connection string. Required in production; on Vercel, Netlify and Lambda the app refuses to start without it. |
 | `DATABASE_POOL_MAX` | `5` | Database connections per server instance. |
-| `APP_URL` | worked out from the request | Public address of the app, used in install snippets, share links and link previews. Docs and the landing page fall back to `https://footfall.jaspreet.dev`. |
+| `APP_URL` | worked out from the request | Public address of the app, used in install snippets, share links, link previews and the links in emails (set it if you send email, so a password reset link always points at your own address). Docs and the landing page fall back to `https://footfall.jaspreet.dev`. |
 | `DISABLE_SIGNUP` | off | `true` stops new accounts being created and hides the sign-up buttons. |
 | `GOOGLE_SITE_VERIFICATION` | unset | Google Search Console's HTML-tag code (the `content` value), added as a meta tag. |
 | `DEMO_ENABLED` | on locally, off in production | `true` turns on `/demo` and its **Try the demo** buttons (see "The demo"). |
 | `SOURCE_URL` | unset | Link to the source code, shown on the landing page and in the footer. |
-| `NEXT_PUBLIC_SELF_TRACK_DOMAIN` | off | Track Footfall's own landing page with Footfall. Add the domain as a site first. |
+| `NEXT_PUBLIC_SELF_TRACK_DOMAIN` | off | Count visits to Footfall's own public pages (landing page, docs, demo, sign-in and sign-up) with Footfall. Sign-ups and clicks on the source link are counted as the goals `Signup` and `View source`. Add the domain as a site first, or every visit is dropped. |
+| `RESEND_API_KEY`, `EMAIL_FROM` | unset | Turn on email through [Resend](https://resend.com): a 6-digit code that confirms each new account's address, a welcome email, password reset links, opt-in product update emails, and a notification for each contact message. `EMAIL_FROM` is the sender, such as `Footfall <hello@example.com>`, on a domain verified in Resend. Both are needed. |
+| `ADMIN_EMAILS` | unset | Comma-separated accounts that can open `/admin` (see "Admin, contact and email"). Also turns on the contact form. Without email set up, sign-up can't confirm addresses, so list only addresses that already have an account. |
+| `CONTACT_EMAIL` | first of `ADMIN_EMAILS` | Where contact messages are emailed and where replies to Footfall's emails go. |
 
 See [`.env.example`](.env.example).
+
+## Admin, contact and email
+
+All of this is off until you set the variables above.
+
+- **`/admin`**, for the accounts in `ADMIN_EMAILS` only (everyone else gets a 404):
+  - **Accounts**: who signed up and when, their last sign-in, their sites and whether those sites are receiving data.
+  - **Messages**: what people sent through the contact form, with reply, done and delete.
+  - **Product updates**: write an update, send yourself a test, then send it to everyone who asked for updates.
+- **`/contact`**: a public contact form, linked from the footers and the app header. Messages are saved, and emailed to `CONTACT_EMAIL` when email is on. It is limited to 5 messages per IP address an hour.
+- **Email confirmation at sign-up**: with email on, signing up doesn't create an account straight away. Footfall emails a 6-digit code and the account is created once it is typed in on `/verify`, so the accounts list only holds people who can read the address they gave. A code works for 15 minutes and allows 5 wrong tries; an address is sent at most 5 codes an hour, one a minute; a sign-up that is never confirmed is deleted after a day. Signing in with the right password before confirming leads back to the code step. Accounts that already exist are not asked to confirm, and without email set up sign-up works as before.
+- **Forgot password**: with email on, the sign-in page links to `/forgot`, which emails the account a link to `/reset`. The link works once, for 60 minutes; an account is sent at most 3 an hour, one a minute. Choosing the new password signs the account in and signs it out everywhere else. The form answers the same way whether or not the address has an account. Without email set up there is no password reset.
+- **Welcome email**: sent once, when the account is created, with the first steps and what the dashboard can do.
+- **How emails look**: every email uses one layout (`src/lib/email/templates.ts`) in the site's colours, light and dark, with a plain-text copy. The logo is the app icon, which mail apps load from `APP_URL` (or the hosted site when that isn't set). It is one file, the same for everyone, so it can't show who opened an email.
+- **Product updates are opt-in**: an unticked box at sign-up and a switch on `/account`. Every update carries an unsubscribe link and the one-click unsubscribe headers. Accounts that never ticked the box are never emailed updates.
 
 ## Scripts
 
@@ -177,15 +195,18 @@ db/migrations/             plain SQL migrations
 scripts/                   migrate, seed, tracker build
 src/app/api/event          ingest endpoint
 src/app/(app)/sites        dashboard, site settings, add site
+src/app/(app)/account      email preferences
+src/app/(app)/admin        accounts, contact messages and product updates, for ADMIN_EMAILS
 src/app/share/[siteId]     public dashboards
 src/app/demo               the public demo dashboard
-src/app/(marketing)        landing page, docs, about, privacy, cookies and terms
+src/app/(marketing)        landing page, docs, about, contact, privacy, cookies and terms
 src/app/playground         local test site for the tracker
 src/lib/config.ts          app name, tagline and deployment settings
 src/lib/demo.ts            demo account and its made-up traffic
 src/lib/ingest             validation, UA parsing, attribution, visitor hashing
 src/lib/stats              dashboard queries and URL state
-src/lib/auth               password hashing (scrypt) and database sessions
+src/lib/auth               password hashing (scrypt), database sessions, sign-up email codes, password resets
+src/lib/email              Resend client and the email templates
 src/components/dashboard   charts, tables, filters
 ```
 
@@ -199,7 +220,7 @@ src/components/dashboard   charts, tables, filters
 
 ## Built with
 
-Next.js 16 (App Router, Partial Prerendering), React 19, Tailwind CSS 4, Drizzle ORM, Postgres (postgres.js in production, PGlite locally), Recharts, Zod, Bowser and isbot.
+Next.js 16 (App Router, Partial Prerendering), React 19, Tailwind CSS 4, Drizzle ORM, Postgres (postgres.js in production, PGlite locally), TanStack Query, Recharts, Zod, Bowser and isbot.
 
 ## Author
 

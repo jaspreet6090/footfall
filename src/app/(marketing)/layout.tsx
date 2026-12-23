@@ -1,11 +1,9 @@
 import Link from "next/link";
-import Script from "next/script";
 import { DemoLink } from "@/components/demo-link";
+import { SelfTracking } from "@/components/self-tracking";
 import { SiteFooter } from "@/components/site-footer";
 import { ButtonLink, Logo } from "@/components/ui";
 import { DEMO_ENABLED, SIGNUPS_OPEN } from "@/lib/config";
-
-const selfTrackDomain = process.env.NEXT_PUBLIC_SELF_TRACK_DOMAIN;
 
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -35,7 +33,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
       </header>
       <main className="flex-1">{children}</main>
       <SiteFooter />
-      {selfTrackDomain ? <Script src="/script.js" data-site={selfTrackDomain} /> : null}
+      <SelfTracking />
     </>
   );
 }

@@ -47,6 +47,18 @@ const KNOWN_REFERRERS: [RegExp, string][] = [
   [/(^|\.)bsky\.app$/, "Bluesky"],
 ];
 
+// Android apps that open links in their own browser send android-app://<package>
+// as the referrer instead of a web address.
+const KNOWN_ANDROID_APPS: Record<string, string> = {
+  "com.linkedin.android": "LinkedIn",
+  "com.google.android.googlequicksearchbox": "Google",
+  "com.twitter.android": "X (Twitter)",
+  "com.facebook.katana": "Facebook",
+  "com.instagram.android": "Instagram",
+  "com.reddit.frontpage": "Reddit",
+  "com.google.android.youtube": "YouTube",
+};
+
 const KNOWN_UTM_SOURCES: Record<string, string> = {
   google: "Google",
   bing: "Bing",
@@ -100,6 +112,7 @@ export function attribution(pageUrl: URL, referrer: string | null): Attribution 
 
   let referrerHost: string | null = null;
   let referrerUrl: string | null = null;
+  let appSource: string | null = null;
   if (referrer) {
     try {
       const ref = new URL(referrer);
@@ -109,9 +122,11 @@ export function attribution(pageUrl: URL, referrer: string | null): Attribution 
         referrerHost = ref.hostname;
         // Keep the origin and path only: query strings can carry personal data.
         referrerUrl = `${ref.origin}${ref.pathname}`.slice(0, 500);
+      } else if (ref.protocol === "android-app:") {
+        appSource = KNOWN_ANDROID_APPS[ref.hostname.toLowerCase()] ?? null;
       }
     } catch {
-      // android-app://, malformed values: ignore
+      // malformed values: ignore
     }
   }
 
@@ -119,7 +134,7 @@ export function attribution(pageUrl: URL, referrer: string | null): Attribution 
     ? (KNOWN_UTM_SOURCES[utmSource.toLowerCase()] ?? utmSource)
     : referrerHost
       ? sourceFromHost(referrerHost)
-      : null;
+      : appSource;
 
   return {
     referrer: referrerUrl,
