@@ -69,6 +69,21 @@ export const GOOGLE_SITE_VERIFICATION = Array.from(
 ).filter(Boolean);
 
 /**
+ * The Product Hunt badge and card on the home page (src/components/product-hunt-badge.tsx).
+ * Like the Search Console code above, only the original hosted app shows them.
+ */
+export const PRODUCT_HUNT =
+  PUBLIC_URL === HOSTED_URL
+    ? {
+        postId: "1378440",
+        url: "https://www.producthunt.com/products/footfall?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-footfall",
+        label: "Footfall - Privacy-friendly website analytics without cookies | Product Hunt",
+        cardUrl: "https://www.producthunt.com/products/footfall?embed=true&utm_source=embed&utm_medium=post_embed",
+        tagline: "Privacy-friendly website analytics without cookies",
+      }
+    : null;
+
+/**
  * Email, sent through Resend. Everything that sends email is off until both
  * RESEND_API_KEY and EMAIL_FROM are set. EMAIL_FROM is the sender, on a domain
  * verified in Resend: "Footfall <hello@example.com>".

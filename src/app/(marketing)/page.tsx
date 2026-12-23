@@ -10,6 +10,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { DemoLink } from "@/components/demo-link";
+import { ProductHuntBadge, ProductHuntCard } from "@/components/product-hunt-badge";
 import { sourceGoal } from "@/components/self-tracking";
 import { CodeBlock } from "@/components/snippet";
 import { ButtonLink } from "@/components/ui";
@@ -19,6 +20,7 @@ import {
   APP_TAGLINE,
   AUTHOR,
   DEMO_ENABLED,
+  PRODUCT_HUNT,
   PUBLIC_URL,
   SIGNUPS_OPEN,
   SOURCE_URL,
@@ -172,6 +174,7 @@ export default function LandingPage() {
             </ButtonLink>
           ) : null}
         </div>
+        <ProductHuntBadge className="mt-8" />
         <div className="mt-12 max-w-2xl">
           <p className="mb-2 text-sm text-ink-2">The whole installation:</p>
           <CodeBlock code={`<script defer data-site="yoursite.com" src="${PUBLIC_URL}/script.js"></script>`} />
@@ -215,6 +218,12 @@ export default function LandingPage() {
           />
         </div>
       </section>
+
+      {PRODUCT_HUNT ? (
+        <section className="mx-auto max-w-6xl px-4 pb-16">
+          <ProductHuntCard />
+        </section>
+      ) : null}
     </>
   );
 }
