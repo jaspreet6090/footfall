@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Dashboard } from "@/components/dashboard/dashboard";
 import { DashboardSkeleton } from "@/components/dashboard/skeleton";
+import { SelfTracking } from "@/components/self-tracking";
 import { CompactFooter } from "@/components/site-footer";
 import { ButtonLink, Logo } from "@/components/ui";
 import { DEMO_ENABLED, SIGNUPS_OPEN } from "@/lib/config";
@@ -59,6 +60,7 @@ export default function DemoPage({ searchParams }: PageProps<"/demo">) {
         </Suspense>
       </main>
       <CompactFooter poweredBy />
+      <SelfTracking />
     </>
   );
 }

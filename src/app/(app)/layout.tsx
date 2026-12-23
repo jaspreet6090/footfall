@@ -2,8 +2,9 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { CompactFooter } from "@/components/site-footer";
 import { Button, Logo } from "@/components/ui";
+import { isAdmin } from "@/lib/admin";
 import { getCurrentUser } from "@/lib/auth/session";
-import { SIGNUPS_OPEN } from "@/lib/config";
+import { CONTACT_ENABLED, SIGNUPS_OPEN } from "@/lib/config";
 import { logout } from "../(auth)/actions";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
@@ -57,7 +58,20 @@ async function UserMenu() {
       <Link href="/docs" className="text-ink-2 hover:text-ink">
         Docs
       </Link>
-      <span className="hidden text-ink-2 sm:inline">{user.email}</span>
+      {CONTACT_ENABLED ? (
+        <Link href="/contact" className="hidden text-ink-2 hover:text-ink sm:inline">
+          Contact
+        </Link>
+      ) : null}
+      {isAdmin(user) ? (
+        <Link href="/admin" className="text-ink-2 hover:text-ink">
+          Admin
+        </Link>
+      ) : null}
+      <Link href="/account" title="Your account" className="text-ink-2 hover:text-ink">
+        <span className="sm:hidden">Account</span>
+        <span className="hidden sm:inline">{user.email}</span>
+      </Link>
       <form action={logout}>
         <Button variant="ghost" type="submit" className="h-8 px-3">
           Sign out

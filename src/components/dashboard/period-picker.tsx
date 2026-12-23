@@ -1,28 +1,12 @@
 "use client";
 
 import { Check, ChevronDown } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
 import { PERIODS, type Period } from "@/lib/stats/params";
+import { useDropdown } from "./dropdown";
 import { NavLink } from "./shell";
 
 export function PeriodPicker({ value, hrefs }: { value: Period; hrefs: Record<Period, string> }) {
-  const [open, setOpen] = useState(false);
-  const root = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const close = (event: Event) => {
-      if (event instanceof KeyboardEvent ? event.key === "Escape" : !root.current?.contains(event.target as Node)) {
-        setOpen(false);
-      }
-    };
-    document.addEventListener("pointerdown", close);
-    document.addEventListener("keydown", close);
-    return () => {
-      document.removeEventListener("pointerdown", close);
-      document.removeEventListener("keydown", close);
-    };
-  }, [open]);
+  const { open, setOpen, root } = useDropdown();
 
   return (
     <div ref={root} className="relative">

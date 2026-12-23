@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { A, Code, H2, List, P, ProsePage, Strong } from "@/components/prose";
-import { AUTHOR, LEGAL_UPDATED, PUBLIC_URL, SOURCE_URL } from "@/lib/config";
+import {
+  AUTHOR,
+  CONTACT_ENABLED,
+  EMAIL_ENABLED,
+  LEGAL_UPDATED,
+  PUBLIC_URL,
+  SOURCE_URL,
+} from "@/lib/config";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -77,6 +84,8 @@ export default function PrivacyPage() {
       <List>
         <li>your email address;</li>
         <li>your password, as a salted scrypt hash (never the password itself);</li>
+        <li>when you last signed in;</li>
+        {EMAIL_ENABLED ? <li>whether you asked for product update emails;</li> : null}
         <li>the websites you add: their domain, name, time zone and whether their dashboard is public;</li>
         <li>the statistics collected for those websites, as described above.</li>
       </List>
@@ -86,9 +95,39 @@ export default function PrivacyPage() {
           cookie policy
         </Link>
         . To protect accounts, failed sign-ins are counted per email address in memory for 15
-        minutes. We use your email address only to run your account and to tell you about
-        important changes to the service. We don&apos;t send marketing email.
+        minutes.
       </P>
+      {EMAIL_ENABLED ? (
+        <P>
+          We use your email address to run your account, to send you a code that confirms the
+          address when you sign up, to send you one welcome email, to send you a link to reset your
+          password when you ask for one, and to tell you about important changes to the service. A sign-up whose code is never entered creates no account, and
+          what was typed in is deleted within a day. We send product update
+          emails only if you ask for them, when you sign up or later on your account page, and
+          every one has a link that stops them at once. We don&apos;t send any other marketing
+          email, and we never give your address to advertisers.
+        </P>
+      ) : (
+        <P>
+          We use your email address only to run your account and to tell you about important
+          changes to the service. We don&apos;t send marketing email.
+        </P>
+      )}
+
+      {CONTACT_ENABLED ? (
+        <>
+          <H2 id="contact-form">Messages you send us</H2>
+          <P>
+            When you write to us through the{" "}
+            <Link href="/contact" className="font-medium text-accent underline-offset-4 hover:underline">
+              contact page
+            </Link>
+            , we store your email address, your name if you give one, and your message, so that we
+            can answer. If you&apos;re signed in, the message is linked to your account. To limit
+            abuse, messages are counted per IP address in memory for one hour.
+          </P>
+        </>
+      ) : null}
 
       <H2 id="our-site">Footfall&apos;s own website</H2>
       <P>
@@ -101,8 +140,15 @@ export default function PrivacyPage() {
         Footfall runs on Vercel and stores its data in a managed PostgreSQL database. These
         providers may process data in other countries, including the United States, and our
         hosting provider keeps standard request logs, which include IP addresses, for a limited
-        time for security and troubleshooting. We don&apos;t use any other services that receive
-        personal data.
+        time for security and troubleshooting.{" "}
+        {EMAIL_ENABLED ? (
+          <>
+            Our emails are delivered by Resend, which receives the address and the content of each
+            email we send. We don&apos;t use any other services that receive personal data.
+          </>
+        ) : (
+          <>We don&apos;t use any other services that receive personal data.</>
+        )}
       </P>
 
       <H2 id="retention">How long we keep data</H2>
@@ -120,6 +166,12 @@ export default function PrivacyPage() {
         <li>
           <Strong>Sign-in sessions:</Strong> until you sign out, or after 30 days.
         </li>
+        {CONTACT_ENABLED ? (
+          <li>
+            <Strong>Messages from the contact page:</Strong> until we&apos;ve dealt with them, or
+            sooner if you ask us to delete them.
+          </li>
+        ) : null}
       </List>
 
       <H2 id="rights">Your rights</H2>

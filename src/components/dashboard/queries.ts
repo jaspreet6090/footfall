@@ -1,0 +1,94 @@
+"use client";
+
+import { isServer, keepPreviousData, QueryClient, useQuery } from "@tanstack/react-query";
+import { useSyncExternalStore } from "react";
+import type { DashboardData } from "@/lib/stats/dashboard";
+import { liveKey, statsKey } from "@/lib/stats/keys";
+import { buildQuery, type DashboardParams } from "@/lib/stats/params";
+
+const MINUTE = 60_000;
+
+function makeQueryClient() {
+  return new QueryClient({
+    defaultOptions: {
+      queries: {
+        // A view opened again within a minute is shown from memory, with no
+        // request. Older ones show at once too, and update in the background.
+        staleTime: MINUTE,
+        gcTime: 10 * MINUTE,
+        retry: 1,
+      },
+    },
+  });
+}
+
+let browserClient: QueryClient | undefined;
+
+/** One cache per browser tab, so it outlives moving between sites; a fresh one for each server render. */
+export function getQueryClient(): QueryClient {
+  if (isServer) return makeQueryClient();
+  return (browserClient ??= makeQueryClient());
+}
+
+async function getJson<T>(url: string, signal: AbortSignal): Promise<T> {
+  const res = await fetch(url, { signal, cache: "no-store" });
+  if (!res.ok) throw new Error(`${url} answered ${res.status}`);
+  return res.json() as Promise<T>;
+}
+
+function watchVisibility(onChange: () => void) {
+  document.addEventListener("visibilitychange", onChange);
+  return () => document.removeEventListener("visibilitychange", onChange);
+}
+
+/** True while the browser tab is in front. */
+function useTabVisible(): boolean {
+  return useSyncExternalStore(
+    watchVisibility,
+    () => document.visibilityState === "visible",
+    () => true,
+  );
+}
+
+/**
+ * Unique visitors in the last five minutes. One small request every 30
+ * seconds while the tab is in front, and every two minutes behind other tabs:
+ * enough to keep the tab's title right without keeping the server busy.
+ * DashboardShell calls this once and shares the number.
+ */
+export function useLiveVisitors(siteId: string): number {
+  const visible = useTabVisible();
+  const { data } = useQuery({
+    queryKey: liveKey(siteId),
+    queryFn: ({ signal }) =>
+      getJson<{ visitors: number }>(`/api/sites/${siteId}/realtime`, signal).then((r) => r.visitors),
+    staleTime: 10_000,
+    refetchInterval: visible ? 30_000 : 2 * MINUTE,
+    refetchIntervalInBackground: true,
+  });
+  return data ?? 0;
+}
+
+/**
+ * The numbers for one dashboard view. While a view that isn't cached loads,
+ * the previous one stays on screen. It refreshes by itself once a minute, but
+ * only while the tab is in front and someone is on the site: with nobody
+ * there, nothing can have changed, so nothing is asked of the server.
+ */
+export function useStats(
+  siteId: string,
+  { period, filters }: Pick<DashboardParams, "period" | "filters">,
+  liveVisitors: number,
+) {
+  return useQuery({
+    queryKey: statsKey(siteId, { period, filters }),
+    queryFn: ({ signal }) =>
+      getJson<DashboardData>(
+        `/api/sites/${siteId}/stats${buildQuery({ period, filters, metric: "visitors" })}`,
+        signal,
+      ),
+    placeholderData: keepPreviousData,
+    // Yesterday is over: new visits can't change it.
+    refetchInterval: liveVisitors > 0 && period !== "yesterday" ? MINUTE : false,
+  });
+}
