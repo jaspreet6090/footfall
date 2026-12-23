@@ -38,8 +38,10 @@ export const SEO_KEYWORDS = [
 // this file), and baked into static pages at build time: redeploy after
 // changing them.
 
+/** The original hosted app, which this repository is the source of. */
+const HOSTED_URL = "https://footfall.jaspreet.dev";
 /** Where the hosted app lives: shown in docs and snippets, used for link previews. */
-export const PUBLIC_URL = (process.env.APP_URL || "https://footfall.jaspreet.dev").replace(/\/$/, "");
+export const PUBLIC_URL = (process.env.APP_URL || HOSTED_URL).replace(/\/$/, "");
 
 /**
  * Turns on the public /demo dashboard and the "Try the demo" buttons that open
@@ -54,5 +56,14 @@ export const SIGNUPS_OPEN = process.env.DISABLE_SIGNUP !== "true";
 
 /** Optional link to the source code, shown in the footer. */
 export const SOURCE_URL = process.env.SOURCE_URL ?? "";
-/** Google Search Console's HTML-tag verification code (only the content="..." value). */
-export const GOOGLE_SITE_VERIFICATION = process.env.GOOGLE_SITE_VERIFICATION ?? "";
+/**
+ * Google Search Console HTML-tag verification codes (only the content="..." values).
+ * The original hosted app's code is built in and sent only from its own address,
+ * so a copy on another domain never carries it. GOOGLE_SITE_VERIFICATION adds one.
+ */
+export const GOOGLE_SITE_VERIFICATION = Array.from(
+  new Set([
+    PUBLIC_URL === HOSTED_URL ? "vEV64QQJAKUC-ZWVpiZa15EP2C08rDgcJV9CZwkoquU" : "",
+    process.env.GOOGLE_SITE_VERIFICATION ?? "",
+  ]),
+).filter(Boolean);
