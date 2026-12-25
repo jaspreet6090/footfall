@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { HoverLink } from "@/components/hover-link";
 import { sourceGoal } from "@/components/self-tracking";
 import { Logo } from "@/components/ui";
 import { AUTHOR, CONTACT_ENABLED, COPYRIGHT, LICENSE_NAME, SOURCE_URL } from "@/lib/config";
@@ -48,9 +48,9 @@ export function SiteFooter() {
         <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6 text-ink-2">
           <p>
             {COPYRIGHT}. Open source under the{" "}
-            <Link href="/about#license" className="underline underline-offset-4 hover:text-ink">
+            <HoverLink href="/about#license" className="underline underline-offset-4 hover:text-ink">
               {LICENSE_NAME}
-            </Link>{" "}
+            </HoverLink>{" "}
             license.
           </p>
           <DevelopedBy />
@@ -68,9 +68,9 @@ function FooterGroup({ title, links }: { title: string; links: { href: string; l
         {links.map((l) => (
           <li key={l.href}>
             {l.href.startsWith("/") ? (
-              <Link href={l.href} className={link}>
+              <HoverLink href={l.href} className={link}>
                 {l.label}
-              </Link>
+              </HoverLink>
             ) : (
               <a href={l.href} className={link} {...sourceGoal(l.href)}>
                 {l.label}
@@ -90,9 +90,9 @@ export function CompactFooter({ poweredBy = false }: { poweredBy?: boolean }) {
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-5 text-xs text-ink-2">
         <nav aria-label="Footer" className="flex flex-wrap gap-x-4 gap-y-1">
           {poweredBy ? (
-            <Link href="/" className="font-medium text-ink hover:underline">
+            <HoverLink href="/" className="font-medium text-ink hover:underline">
               Analytics by Footfall
-            </Link>
+            </HoverLink>
           ) : (
             <span>{COPYRIGHT}</span>
           )}
@@ -101,9 +101,9 @@ export function CompactFooter({ poweredBy = false }: { poweredBy?: boolean }) {
             { href: "/about", label: "About" },
             ...(CONTACT_ENABLED ? [{ href: "/contact", label: "Contact" }] : []),
           ].map((l) => (
-            <Link key={l.href} href={l.href} className={link}>
+            <HoverLink key={l.href} href={l.href} className={link}>
               {l.label}
-            </Link>
+            </HoverLink>
           ))}
         </nav>
         <DevelopedBy />

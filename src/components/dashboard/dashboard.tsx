@@ -42,7 +42,7 @@ export async function Dashboard({ site, sites, params, basePath, isOwner, origin
   }
 
   return (
-    <DashboardShell siteId={site.id} state={dehydrate(queryClient)}>
+    <DashboardShell siteId={site.id} state={dehydrate(queryClient)} countWhileHidden={isOwner}>
       {isOwner ? <LiveTab siteName={site.name} appName={APP_NAME} /> : null}
       <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>

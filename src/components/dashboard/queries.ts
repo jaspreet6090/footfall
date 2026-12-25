@@ -60,17 +60,39 @@ function liveQuery(siteId: string) {
   };
 }
 
+const LONG_HIDDEN_MS = 30 * MINUTE;
+
+/** True once the tab has been behind others for half an hour; false again as soon as it is in front. */
+function useLongHidden(visible: boolean): boolean {
+  const [longHidden, setLongHidden] = useState(false);
+  useEffect(() => {
+    if (visible) return;
+    const timer = setTimeout(() => setLongHidden(true), LONG_HIDDEN_MS);
+    return () => {
+      clearTimeout(timer);
+      setLongHidden(false);
+    };
+  }, [visible]);
+  return longHidden;
+}
+
 /**
  * Unique visitors in the last five minutes. One small request every 30
- * seconds while the tab is in front, and every two minutes behind other tabs:
- * enough to keep the tab's title right without keeping the server busy.
+ * seconds while the tab is in front. Behind other tabs it depends on who is
+ * looking. The owner's tab shows the count in its title, so it keeps asking:
+ * every two minutes, and every ten once the tab has been hidden for half an
+ * hour, since a tab left open for days must not add up to thousands of
+ * requests. A public view shows the count nowhere while hidden, so it stops.
+ * Either way the count is asked for again the moment the tab comes back.
  * DashboardShell calls this once and shares the number.
  */
-export function useLiveVisitors(siteId: string): number {
+export function useLiveVisitors(siteId: string, countWhileHidden: boolean): number {
   const visible = useTabVisible();
+  const longHidden = useLongHidden(visible);
+  const hiddenInterval = !countWhileHidden ? false : longHidden ? 10 * MINUTE : 2 * MINUTE;
   const { data } = useQuery({
     ...liveQuery(siteId),
-    refetchInterval: visible ? 30_000 : 2 * MINUTE,
+    refetchInterval: visible ? 30_000 : hiddenInterval,
     refetchIntervalInBackground: true,
   });
   return data ?? 0;

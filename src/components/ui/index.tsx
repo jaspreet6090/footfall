@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { HoverLink } from "@/components/hover-link";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
@@ -26,8 +26,8 @@ export function ButtonLink({
   variant = "primary",
   className,
   ...props
-}: ComponentProps<typeof Link> & { variant?: Variant }) {
-  return <Link className={cn(buttonBase, buttonVariants[variant], className)} {...props} />;
+}: ComponentProps<typeof HoverLink> & { variant?: Variant }) {
+  return <HoverLink className={cn(buttonBase, buttonVariants[variant], className)} {...props} />;
 }
 
 export function Input({ className, ...props }: ComponentProps<"input">) {

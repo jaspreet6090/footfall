@@ -44,26 +44,39 @@ export function useDashboardParams(): DashboardParams {
 export function DashboardShell({
   siteId,
   state,
+  countWhileHidden,
   children,
 }: {
   siteId: string;
   /** The server-rendered view, dehydrated from a query client. */
   state: DehydratedState;
+  /** Keep the live count going behind other tabs: for the owner's view, which shows it in the tab's title. */
+  countWhileHidden: boolean;
   children: React.ReactNode;
 }) {
   return (
     <QueryClientProvider client={getQueryClient()}>
       <HydrationBoundary state={state}>
-        <Shell siteId={siteId}>{children}</Shell>
+        <Shell siteId={siteId} countWhileHidden={countWhileHidden}>
+          {children}
+        </Shell>
       </HydrationBoundary>
     </QueryClientProvider>
   );
 }
 
-function Shell({ siteId, children }: { siteId: string; children: React.ReactNode }) {
+function Shell({
+  siteId,
+  countWhileHidden,
+  children,
+}: {
+  siteId: string;
+  countWhileHidden: boolean;
+  children: React.ReactNode;
+}) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
-  const liveVisitors = useLiveVisitors(siteId);
+  const liveVisitors = useLiveVisitors(siteId, countWhileHidden);
 
   // Changing the period, metric or a filter only rewrites the URL: the page
   // reads it back with useDashboardParams and takes the numbers from the cache.
@@ -90,7 +103,12 @@ function Shell({ siteId, children }: { siteId: string; children: React.ReactNode
   );
 }
 
-/** A link that navigates inside the dashboard shell. Modified clicks still open new tabs. */
+/**
+ * A link that navigates inside the dashboard shell. Modified clicks still open
+ * new tabs. Each one leads to another view of the same dashboard (a period, a
+ * filter), so crawlers are told not to follow them: on a public dashboard they
+ * combine without end.
+ */
 export function NavLink({ href, onClick, ...props }: ComponentProps<typeof Link> & { href: string }) {
   const nav = useContext(DashboardContext);
   return (
@@ -98,6 +116,7 @@ export function NavLink({ href, onClick, ...props }: ComponentProps<typeof Link>
       href={href}
       prefetch={false}
       scroll={false}
+      rel="nofollow"
       onClick={(event) => {
         onClick?.(event);
         if (!nav || event.defaultPrevented || event.button !== 0) return;

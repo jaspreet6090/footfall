@@ -16,10 +16,12 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        // The tracking script is loaded by other people's websites.
+        // The tracking script is loaded by other people's websites, on every
+        // page view. Browsers keep it for a day, so a returning visitor asks
+        // for it once a day instead of once an hour.
         source: "/script.js",
         headers: [
-          { key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" },
+          { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
           { key: "Access-Control-Allow-Origin", value: "*" },
         ],
       },

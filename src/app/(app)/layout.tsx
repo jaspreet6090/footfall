@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { HoverLink } from "@/components/hover-link";
 import { Suspense } from "react";
 import { CompactFooter } from "@/components/site-footer";
 import { Button, Logo } from "@/components/ui";
@@ -12,9 +12,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     <>
       <header className="border-b border-line bg-surface">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
-          <Link href="/sites" aria-label="Your sites">
+          <HoverLink href="/sites" aria-label="Your sites">
             <Logo />
-          </Link>
+          </HoverLink>
           <Suspense fallback={null}>
             <UserMenu />
           </Suspense>
@@ -39,9 +39,9 @@ async function DemoBanner() {
         {SIGNUPS_OPEN ? (
           <>
             {" "}
-            <Link href="/signup" className="font-medium text-accent hover:underline">
+            <HoverLink href="/signup" className="font-medium text-accent hover:underline">
               Create your own account
-            </Link>{" "}
+            </HoverLink>{" "}
             to track your site.
           </>
         ) : null}
@@ -55,23 +55,23 @@ async function UserMenu() {
   if (!user) return null;
   return (
     <div className="flex items-center gap-3 text-sm">
-      <Link href="/docs" className="text-ink-2 hover:text-ink">
+      <HoverLink href="/docs" className="text-ink-2 hover:text-ink">
         Docs
-      </Link>
+      </HoverLink>
       {CONTACT_ENABLED ? (
-        <Link href="/contact" className="hidden text-ink-2 hover:text-ink sm:inline">
+        <HoverLink href="/contact" className="hidden text-ink-2 hover:text-ink sm:inline">
           Contact
-        </Link>
+        </HoverLink>
       ) : null}
       {isAdmin(user) ? (
-        <Link href="/admin" className="text-ink-2 hover:text-ink">
+        <HoverLink href="/admin" className="text-ink-2 hover:text-ink">
           Admin
-        </Link>
+        </HoverLink>
       ) : null}
-      <Link href="/account" title="Your account" className="text-ink-2 hover:text-ink">
+      <HoverLink href="/account" title="Your account" className="text-ink-2 hover:text-ink">
         <span className="sm:hidden">Account</span>
         <span className="hidden sm:inline">{user.email}</span>
-      </Link>
+      </HoverLink>
       <form action={logout}>
         <Button variant="ghost" type="submit" className="h-8 px-3">
           Sign out

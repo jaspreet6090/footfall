@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { HoverLink } from "@/components/hover-link";
 import { DemoLink } from "@/components/demo-link";
 import { SelfTracking } from "@/components/self-tracking";
 import { SiteFooter } from "@/components/site-footer";
@@ -10,19 +10,19 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
     <>
       <header className="sticky top-0 z-30 border-b border-line bg-page/85 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
-          <Link href="/" aria-label="Footfall home">
+          <HoverLink href="/" aria-label="Footfall home">
             <Logo />
-          </Link>
+          </HoverLink>
           <nav className="flex items-center gap-1 text-sm">
-            <Link href="/docs" className="rounded-lg px-3 py-2 text-ink-2 hover:text-ink">
+            <HoverLink href="/docs" className="rounded-lg px-3 py-2 text-ink-2 hover:text-ink">
               Docs
-            </Link>
+            </HoverLink>
             {DEMO_ENABLED ? (
               <DemoLink label="Demo" variant="ghost" className="hidden h-8 px-3 font-normal sm:inline-flex" />
             ) : null}
-            <Link href="/login" className="rounded-lg px-3 py-2 text-ink-2 hover:text-ink">
+            <HoverLink href="/login" className="rounded-lg px-3 py-2 text-ink-2 hover:text-ink">
               Sign in
-            </Link>
+            </HoverLink>
             {SIGNUPS_OPEN ? (
               <ButtonLink href="/signup" className="ml-1 h-8 px-3">
                 Get started

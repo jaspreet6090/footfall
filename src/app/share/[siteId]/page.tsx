@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { HoverLink } from "@/components/hover-link";
 import { Suspense } from "react";
 import { Dashboard } from "@/components/dashboard/dashboard";
 import { DashboardSkeleton } from "@/components/dashboard/skeleton";
@@ -15,9 +15,9 @@ export default function SharePage({ params, searchParams }: PageProps<"/share/[s
     <>
       <header className="border-b border-line bg-surface">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 text-sm">
-          <Link href="/" aria-label="Footfall home">
+          <HoverLink href="/" aria-label="Footfall home">
             <Logo />
-          </Link>
+          </HoverLink>
           <span className="text-ink-2">Public dashboard · read-only</span>
         </div>
       </header>

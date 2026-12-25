@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { HoverLink } from "@/components/hover-link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Dashboard } from "@/components/dashboard/dashboard";
@@ -28,9 +28,9 @@ export default function DemoPage({ searchParams }: PageProps<"/demo">) {
       <header className="border-b border-line bg-surface">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 text-sm">
           <div className="flex items-center gap-3">
-            <Link href="/" aria-label="Footfall home">
+            <HoverLink href="/" aria-label="Footfall home">
               <Logo />
-            </Link>
+            </HoverLink>
             <span className="rounded-full bg-accent-wash px-2 py-0.5 text-xs font-medium text-accent">
               Demo
             </span>
