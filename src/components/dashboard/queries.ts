@@ -1,7 +1,7 @@
 "use client";
 
 import { isServer, keepPreviousData, QueryClient, useQuery } from "@tanstack/react-query";
-import { useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import type { DashboardData } from "@/lib/stats/dashboard";
 import { liveKey, statsKey } from "@/lib/stats/keys";
 import { buildQuery, type DashboardParams } from "@/lib/stats/params";
@@ -42,12 +42,22 @@ function watchVisibility(onChange: () => void) {
 }
 
 /** True while the browser tab is in front. */
-function useTabVisible(): boolean {
+export function useTabVisible(): boolean {
   return useSyncExternalStore(
     watchVisibility,
     () => document.visibilityState === "visible",
     () => true,
   );
+}
+
+/** The live count's request, shared by everything that asks for it. */
+function liveQuery(siteId: string) {
+  return {
+    queryKey: liveKey(siteId),
+    queryFn: ({ signal }: { signal: AbortSignal }) =>
+      getJson<{ visitors: number }>(`/api/sites/${siteId}/realtime`, signal).then((r) => r.visitors),
+    staleTime: 10_000,
+  };
 }
 
 /**
@@ -59,12 +69,32 @@ function useTabVisible(): boolean {
 export function useLiveVisitors(siteId: string): number {
   const visible = useTabVisible();
   const { data } = useQuery({
-    queryKey: liveKey(siteId),
-    queryFn: ({ signal }) =>
-      getJson<{ visitors: number }>(`/api/sites/${siteId}/realtime`, signal).then((r) => r.visitors),
-    staleTime: 10_000,
+    ...liveQuery(siteId),
     refetchInterval: visible ? 30_000 : 2 * MINUTE,
     refetchIntervalInBackground: true,
+  });
+  return data ?? 0;
+}
+
+const FIRST_VISIT_WATCH_MS = 10 * MINUTE;
+
+/**
+ * The same live count, asked for every 5 seconds, for a new site that waits
+ * for its first event. Only while the tab is in front, and only for the first
+ * ten minutes on the page: after that the shell's slower count carries on.
+ * Each check is one small request, where re-rendering the page would also
+ * fetch every link on it again.
+ */
+export function useFirstVisitWatch(siteId: string): number {
+  const visible = useTabVisible();
+  const [watching, setWatching] = useState(true);
+  useEffect(() => {
+    const timer = setTimeout(() => setWatching(false), FIRST_VISIT_WATCH_MS);
+    return () => clearTimeout(timer);
+  }, []);
+  const { data } = useQuery({
+    ...liveQuery(siteId),
+    refetchInterval: visible && watching ? 5_000 : false,
   });
   return data ?? 0;
 }
